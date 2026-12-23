@@ -1,215 +1,105 @@
 <!doctype html>
 <html lang="gu">
-<head>
-  
-  <title>ટેલિમેડિસિન પેમેન્ટ | ડૉ. મિત પંચાની</title>
-<meta name="description" content="ડૉ. મિત પંચાનીની ઑનલાઇન ટેલિમેડિસિન પરામર્શ માટે સુરક્ષિત UPI પેમેન્ટ કરો." />
-  <link rel="canonical" href="https://drmjp93.in/gu/pay.html" />
+<head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>UPI પેમેન્ટ | ડૉ. મિત પાંચાણી</title>
 
-<link rel="alternate" hreflang="en" href="https://drmjp93.in/pay.html" />
-<link rel="alternate" hreflang="hi" href="https://drmjp93.in/hi/pay.html" />
-<link rel="alternate" hreflang="gu" href="https://drmjp93.in/gu/pay.html" />
-<link rel="alternate" hreflang="x-default" href="https://drmjp93.in/pay.html" />
-  
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>ટેલીમેડિસિન — ચુકવણી</title>
-<meta name="description" content="ડિવાઈસ-અવેર UPI ચૂકવણી પેજ — ટેલીમેડિસિન" />
-<style>
-:root{
-  --bg:#f5f7fa; --card:#fff; --muted:#6b7280; --accent:#0b1220; --pill-h:56px;
-}
-*{box-sizing:border-box}
-body{ margin:0; padding:20px; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--accent); }
 
-/* top */
-.topbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-.back{ background:#0b1220; color:#fff; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:800; }
+<meta content="ડૉ. મિત પાંચાણીની ઑનલાઇન ટેલિમેડિસિન પરામર્શ માટે સુરક્ષિત UPI પેમેન્ટ કરો." name="description"/>
+<link href="https://drmjp93.in/gu/pay.html" rel="canonical"/>
+<link href="https://drmjp93.in/pay.html" hreflang="en" rel="alternate"/>
+<link href="https://drmjp93.in/hi/pay.html" hreflang="hi" rel="alternate"/>
+<link href="https://drmjp93.in/gu/pay.html" hreflang="gu" rel="alternate"/>
+<link href="https://drmjp93.in/pay.html" hreflang="x-default" rel="alternate"/>
 
-/* grid */
-.container{ max-width:1100px; margin:22px auto; display:grid; grid-template-columns:1fr 460px; gap:20px; align-items:flex-start;}
-@media(max-width:920px){ .container{ grid-template-columns:1fr; } }
 
-/* left card */
-.card-left{ background:#0b1220; color:#fff; border-radius:14px; padding:22px; min-height:520px; }
-.card-left h2{ margin:0 0 12px; font-size:1.4rem; }
-.rules{ color:#e6eef9; line-height:1.6; }
 
-/* right card */
-.card-right{ background:var(--card); border-radius:14px; padding:18px; box-shadow:0 8px 30px rgba(15,15,15,0.06); }
-.alert{ background:#fffbea; border:1px solid #f6e29b; padding:10px 12px; border-radius:10px; font-weight:700; margin-bottom:14px; color:#6b7280; }
 
-/* method pills (mobile) */
-/* NOTE: action button is now flush to card edges (no internal right gap) */
-.methods{ display:flex; flex-direction:column; gap:12px; margin-bottom:12px; }
-.pill{
-  display:flex; align-items:stretch; height:var(--pill-h); border-radius:12px;
-  background:#fff; border:1px solid #e9eef6; overflow:hidden; transition:box-shadow .14s ease, transform .12s ease;
-  padding:0; /* remove outer padding so action can be flush */
-}
-.pill .left{ flex:1; display:flex; flex-direction:column; justify-content:center; padding:12px 14px; min-width:0; }
-.pill .title{ font-weight:900; font-size:1rem; margin-bottom:2px; }
-.pill .desc{ color:var(--muted); font-size:.90rem; }
-.pill .action{
-  flex:0 0 110px; display:inline-flex; align-items:center; justify-content:center;
-  background:linear-gradient(180deg,#0b1220,#0f1724);
-  color:#fff; border-radius:0 12px 12px 0;
-  padding:0 12px; font-weight:900; cursor:pointer; border:0; height:100%;
-}
-/* hover/active */
-.pill:focus-within, .pill:focus{ outline:none; box-shadow:0 0 0 4px rgba(59,130,246,0.10); }
-.pill:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(11,18,32,0.06); }
 
-/* show QR toggle (mobile) */
-#showQRtoggle{ margin-top:8px; background:#eef2f7; border-radius:8px; padding:10px; text-align:center; font-weight:700; cursor:pointer; display:none; }
-
-/* Scan & Pay card */
-.scanpay{ margin-top:12px; border:1px solid #e7eef6; border-radius:12px; padding:12px; background:#fff; display:none; }
-.scanpay .row{ display:flex; gap:12px; align-items:center; }
-.scanpay .leftLabel{ flex:0 0 120px; border-radius:8px; background:#f8fafc; display:flex; align-items:center; justify-content:center; font-weight:900; color:#0b1220; height:120px; text-align:center; padding:8px; }
-.scanpay .rightQR{ flex:1; display:flex; align-items:center; gap:12px; padding:8px; justify-content:center; }
-.qr-img{ width:160px; height:160px; border-radius:8px; border:1px solid #eaeff6; object-fit:contain; background:#fff; }
-
-/* UPI plain (desktop & iPad) */
-.upi-plain{ display:none; margin-top:12px; text-align:center; font-weight:900; color:#0b1220; background:#f9fafb; padding:10px; border-radius:10px; border:1px solid #eef2f7; }
-
-/* full-width copy button (mobile) */
-.copy-full{ margin-top:12px; display:none; gap:8px; }
-.copy-full .copywide{ flex:1; background:#0b1220; color:#fff; padding:12px; border-radius:10px; border:0; font-weight:900; cursor:pointer; }
-
-/* Amount / presets - fixed non-wrapping group */
-.amount-row{ margin-top:12px; display:flex; gap:8px; align-items:center; flex-wrap:nowrap; }
-.amount-row label{ font-weight:900; min-width:60px; white-space:nowrap; }
-.amount-row input{ padding:8px 10px; border-radius:8px; border:1px solid #ddd; width:100px; text-align:center; font-weight:800; flex:0 0 auto; }
-.preset{ padding:8px 12px; border-radius:8px; background:#eef6ff; border:1px solid #e0efff; font-weight:800; cursor:pointer; white-space:nowrap; }
-
-/* on very narrow screens allow wrap safely */
-@media(max-width:360px){
-  .amount-row{ flex-wrap:wrap; }
-  .amount-row input{ width:84px; }
-}
-
-/* total summary bar with amount on right */
-.totalbar{ margin-top:14px; display:flex; align-items:center; justify-content:space-between; background:#f1f6fb; padding:14px; border-radius:10px; }
-.totalbar .label{ color:var(--muted); font-weight:800; }
-.totalbar .amt{ font-weight:900; font-size:1.3rem; background:#fff; padding:6px 12px; border-radius:8px; }
-
-/* split CTA */
-.split-cta{ margin-top:18px; display:flex; border-radius:12px; overflow:hidden; border:1px solid #e7eef6; background:#fff; height:64px; }
-.split-cta .left{ flex:1; padding:10px 14px; display:flex; flex-direction:column; justify-content:center; min-width:0; }
-.split-cta .left .l1{ font-weight:900; font-size:1.02rem; color:#0b1220; text-transform:uppercase; white-space:normal; word-break:break-word; }
-.split-cta .left .l2{ color:var(--muted); font-weight:700; font-size:.90rem; margin-top:4px; }
-.split-cta .right{ width:160px; background:#0b1220; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; cursor:pointer; }
-
-/* responsive tweaks */
-@media(max-width:920px){
-  #showQRtoggle{ display:block; }
-  .methods{ display:flex; }
-}
-@media(max-width:640px){
-  .scanpay .row{ flex-direction:column; align-items:center; gap:8px; }
-  .scanpay .leftLabel{ width:100%; height:56px; }
-  .qr-img{ width:220px; height:220px; }
-  .split-cta{ flex-direction:row; height:auto; }
-  .split-cta .right{ width:140px; padding:12px 10px; }
-  .copy-full{ display:flex; }
-}
-@media(max-width:420px){
-  .split-cta{ flex-direction:column; }
-  .split-cta .right{ width:100%; border-top:1px solid rgba(0,0,0,0.04); }
-}
-
-/* toast */
-#openToast{ position:fixed; left:50%; transform:translateX(-50%); bottom:22px; background:rgba(11,18,32,0.95); color:#fff; padding:10px 14px; border-radius:12px; display:none; font-weight:700; z-index:9999; }
-</style>
+ <meta content="#0f1a2b" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400..700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Serif+Gujarati:wght@400;600&amp;family=Hind+Vadodara:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/theme.css" rel="stylesheet"/>
 </head>
-<body>
-
-<div class="topbar">
-  <a class="back" href="/gu/telemedicine.html">← પરત</a>
-  <div style="color:var(--muted);font-weight:700">ચુકવણી</div>
-</div>
-
+<body class="sub page-pay">
+<nav aria-label="Main navigation" role="navigation">
+<a class="nav-brand" href="/gu/">ડૉ. <span>મિત પાંચાણી</span></a>
+<div aria-label="Language selector" class="lang-switch"><a aria-label="English" class="lang-link" href="/pay.html">English</a><a aria-label="Hindi" class="lang-link" href="/hi/pay.html">Hindi</a><a aria-current="page" aria-label="Gujarati" class="lang-link active" href="/gu/pay.html">Gujarati</a></div>
+<a class="nav-back back" href="/gu/telemedicine.html"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg><span>પરત</span></a>
+</nav>
+<header class="sub-hero"><div class="section-tag">ચુકવણી</div><h1 class="page-title">સુરક્ષિત UPI પેમેન્ટ</h1><p class="lead">કન્સલ્ટેશન ફી ચૂકવો, પછી કન્ફર્મેશન ફોર્મ ભરો જેથી અમે તમારો સંપર્ક કરી શકીએ.</p><ol class="steps"><li class="done">નિયમો વાંચો</li><li class="now">UPI પેમેન્ટ</li><li class="">ફોર્મ ભરો</li></ol></header>
 <div class="container">
-  <!-- LEFT -->
-  <aside class="card-left">
-    <h2>ટેલીમેડિસિન — નિયમો</h2>
-    <div class="rules">
-      <p><strong>કન્સલ્ટેશન પહેલાં</strong></p>
-      <ul>
-        <li>એપોઇન્ટમેન્ટ ફક્ત ચુકવણી પછી જ આપવામાં આવશે.</li>
-        <li>ચુકવણી પછી કૃપા કરી પુષ્ટિ ફોર્મ ભરો જેથી અમે તમારો સંપર્ક અને ચુકવણી વિગતો મેળવી શકીએ; <strong>જો તમે ફોર્મ ન ભરો તો અમારાથી તમારા સાથે સંપર્ક નહીં થઈ શકે.</strong></li>
-        <li>કોઈ પણ તાત્કાલિક સારવાર ની જરૂર હોય તો → તરત નજીકની હોસ્પિટલ માં જાઓ.</li>
-      </ul>
-
-      <p style="margin-top:10px;"><strong>ફોલો-અપ</strong></p>
-      <ul>
-        <li>અત્યારની સમસ્યા 72 કલાકની અંદર — મફત.</li>
-        <li>72 કલાક પછી — ₹300.</li>
-      </ul>
-
-      <p style="margin-top:10px;"><strong>સપોર્ટ</strong></p>
-      <ul>
-        <li>ચુકવણી સંબંધિત અથવા અન્ય સમસ્યાઓ માટે: support@drmjp93.in પર મેલ કરો</li>
-      </ul>
-      <p style="margin-top:14px;color:#dbe6f5;">ચુકવણી પછી કૃપા કરીને પુષ્ટિ ફોર્મ ભરો. કન્સલ્ટેશનની સમય/સ્લોટ વિગતો તે નંબર પર શેર કરવામાં આવશે.</p>
-    </div>
-  </aside>
-
-  <!-- RIGHT -->
-  <section class="card-right">
-    <div class="alert">⚠️ ચુકવણી કરતા પહેલા ખાતા ધારકનું નામ યોગ્ય છે તે ચકાસો: <strong>Mit J Panchani</strong></div>
-
-    <!-- method pills (mobile only) -->
-    <div id="methodsWrapper" class="methods" aria-hidden="true"></div>
-
-    <!-- show QR toggle (mobile only) -->
-    <div id="showQRtoggle" aria-hidden="true">📷 QR કોડ</div>
-
-    <!-- Scan & Pay card -->
-    <div class="scanpay" id="scanpay" aria-hidden="true">
-      <div class="row">
-        <div class="leftLabel">સ્કૅન કરી ને ચૂકવો</div>
-        <div class="rightQR">
-          <img id="qrImg" class="qr-img" src="/qr.jpg" alt="QR">
-        </div>
-      </div>
-      <!-- UPI plain shown below QR only on desktop/iPad -->
-      <div class="upi-plain" id="upiPlain" aria-hidden="true">drmjp93@upi</div>
-    </div>
-
-    <!-- full-width copy (mobile only) -->
-    <div class="copy-full" id="copyFull" aria-hidden="true">
-      <button class="copywide" id="copyWide">UPI ID કોપી કરો</button>
-    </div>
-
-    <!-- Amount controls -->
-    <div class="amount-row">
-      <label for="amountInput">રકમ</label>
-      <input id="amountInput" type="number" value="400" min="1" />
-      <button class="preset" data-val="400">₹400</button>
-      <button class="preset" data-val="300">₹300</button>
-    </div>
-
-    <!-- Total bar -->
-    <div class="totalbar">
-      <div class="label">કુલ કિંમત</div>
-      <div class="amt" id="bigAmount">₹ 400</div>
-    </div>
-
-    <!-- split CTA -->
-    <div class="split-cta" role="group" aria-label="After payment submit confirmation">
-      <div class="left">
-        <div class="l1">ચુકવણી પછી</div>
-        <div class="l2">પુષ્ટિ ફોર્મ ભરો (આનિવાર્ય)</div>
-      </div>
-      <div class="right" id="openFormBtn">ફોર્મ ખોલો</div>
-    </div>
-  </section>
+<!-- LEFT -->
+<aside class="card-left">
+<h2>ટેલીમેડિસિન — નિયમો</h2>
+<div class="rules">
+<p><strong>કન્સલ્ટેશન પહેલાં</strong></p>
+<ul>
+<li>એપોઇન્ટમેન્ટ ફક્ત ચુકવણી પછી જ આપવામાં આવશે.</li>
+<li>ચુકવણી પછી કૃપા કરી પુષ્ટિ ફોર્મ ભરો જેથી અમે તમારો સંપર્ક અને ચુકવણી વિગતો મેળવી શકીએ; <strong>જો તમે ફોર્મ ન ભરો તો અમે તમારો સંપર્ક કરી શકીશું નહીં.</strong></li>
+<li>કોઈ પણ તાત્કાલિક સારવારની જરૂર હોય તો → તરત નજીકની હોસ્પિટલમાં જાઓ.</li>
+</ul>
+<p><strong>ફોલો-અપ</strong></p>
+<ul>
+<li>એ જ સમસ્યા માટે 72 કલાકની અંદર — મફત.</li>
+<li>72 કલાક પછી — ₹300.</li>
+</ul>
+<p><strong>સપોર્ટ</strong></p>
+<ul>
+<li>ચુકવણી સંબંધિત અથવા અન્ય સમસ્યાઓ માટે: reach@drmjp93.in પર મેલ કરો</li>
+</ul>
+<p style="margin-top:14px;color:#dbe6f5;">ચુકવણી પછી કૃપા કરીને પુષ્ટિ ફોર્મ ભરો. કન્સલ્ટેશનના સમય/સ્લોટની વિગતો તે નંબર પર શેર કરવામાં આવશે.</p>
 </div>
+</aside>
+<!-- RIGHT -->
+<section class="card-right">
+<div class="alert"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg><span>ચુકવણી કરતા પહેલા ખાતા ધારકનું નામ યોગ્ય છે તે ચકાસો: <strong>Mit J Panchani</strong></span></div>
+<!-- method pills (mobile only) -->
+<div aria-hidden="true" class="methods" id="methodsWrapper"></div>
+<!-- show QR toggle (mobile only) -->
+<div aria-hidden="true" id="showQRtoggle">QR કોડ</div>
+<!-- Scan & Pay card -->
+<div aria-hidden="true" class="scanpay" id="scanpay">
+<div class="row">
+<div class="leftLabel">સ્કૅન કરીને ચૂકવો</div>
+<div class="rightQR">
+<img alt="QR" class="qr-img" id="qrImg" src="/qr.jpg"/>
+</div>
+</div>
+<!-- UPI plain shown below QR only on desktop/iPad -->
+<div aria-hidden="true" class="upi-plain" id="upiPlain">drmjp93@upi</div>
+</div>
+<!-- full-width copy (mobile only) -->
+<div aria-hidden="true" class="copy-full" id="copyFull">
+<button class="copywide" id="copyWide">UPI ID કોપી કરો</button>
+</div>
+<!-- Amount controls -->
+<div class="amount-row">
+<label for="amountInput">રકમ</label>
+<input id="amountInput" min="1" type="number" value="400"/>
+<button class="preset" data-val="400">₹400</button>
+<button class="preset" data-val="300">₹300</button>
+</div>
+<!-- Total bar -->
+<div class="totalbar">
+<div class="label">કુલ કિંમત</div>
+<div class="amt" id="bigAmount">₹ 400</div>
+</div>
+<!-- split CTA -->
+<div aria-label="After payment submit confirmation" class="split-cta" role="group">
+<div class="left">
+<div class="l1">ચુકવણી પછી</div>
+<div class="l2">પુષ્ટિ ફોર્મ ભરો (અનિવાર્ય)</div>
+</div>
+<div class="right" id="openFormBtn">ફોર્મ ખોલો<svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</div>
+</section>
+</div>
+<footer class="sub-foot">© 2026 ડૉ. મિત પાંચાણી · All rights reserved. · <a href="mailto:reach@drmjp93.in">reach@drmjp93.in</a></footer>
 
-<div id="openToast" role="status" aria-live="polite"></div>
-
+<div aria-live="polite" id="openToast" role="status"></div>
+<script src="/assets/qr-fallback.js"></script>
 <script>
 /* Responsive-first detection (screen width) with UA fallback */
 function prefersMobileByWidth(){ return window.matchMedia('(max-width:920px)').matches; }
@@ -340,8 +230,10 @@ setupUI();
 refreshAmount();
 if(upiPlain) upiPlain.textContent = UPI_ID;
 
-/* QR fallback to Google API if local missing */
-qrImg.onerror = ()=>{ const upi = buildUPI(Number(amountInput.value)||0); qrImg.src = 'https://chart.googleapis.com/chart?cht=qr&chs=240x240&chl=' + encodeURIComponent(upi); };
+/* QR fallback: if qr.jpg is missing, draw the QR in the browser (assets/qr-fallback.js) */
+const qrBackup = ()=>{ if(window.drQRFallback) window.drQRFallback(qrImg, ()=>buildUPI(Number(amountInput.value)||0)); };
+qrImg.onerror = qrBackup;
+if(qrImg.complete && qrImg.naturalWidth===0) qrBackup();
 
 /* React to viewport change */
 window.matchMedia('(max-width:920px)').addEventListener('change', (e)=>{
@@ -358,5 +250,6 @@ function uaSuggestsMobile(){ return /Android|iPhone|iPod|Mobile/i.test(navigator
 /* accessible toggle */
 showQRtoggle.addEventListener('keydown',(e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); showQRtoggle.click(); } });
 </script>
+<script defer="" src="../assets/motion.js"></script>
 </body>
 </html>

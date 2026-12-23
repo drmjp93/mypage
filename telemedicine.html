@@ -1,311 +1,165 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Telemedicine Consultation — Dr. Mit Panchani</title>
-  <meta name="description" content="Online telemedicine consultation by Dr Mit Panchani." />
-<link rel="canonical" href="https://drmjp93.in/telemedicine" />
+<head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Telemedicine Consultation | Dr. Mit Panchani</title>
 
-<link rel="alternate" hreflang="en" href="https://drmjp93.in/telemedicine" />
-<link rel="alternate" hreflang="hi" href="https://drmjp93.in/hi/telemedicine" />
-<link rel="alternate" hreflang="gu" href="https://drmjp93.in/gu/telemedicine" />
-<link rel="alternate" hreflang="x-default" href="https://drmjp93.in/telemedicine" />
-  <style>
-    :root {
-      --bg:#f5f7fa; --card:#ffffff; --text:#222; --muted:#6b7280;
-      --accent:#1a1a1a; --accentDark:#0f1724;
-    }
-    *{box-sizing:border-box;}
-    body{
-      margin:0; padding:20px;
-      background:var(--bg);
-      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-      color:var(--text); line-height:1.55;
-    }
-    .container{
-      max-width:980px; margin:18px auto; background:var(--card);
-      padding:26px; border-radius:12px;
-      box-shadow:0 12px 30px rgba(15,15,15,0.06);
-    }
-    h1{margin:0 0 10px; font-size:1.8rem; color:var(--accent);}
-    .lead{color:var(--muted); margin-bottom:18px;}
-    .btn{
-      display:inline-block; padding:12px 18px;
-      background:var(--accent);
-      color:#fff; border-radius:8px; text-decoration:none;
-      font-weight:700; font-size:0.98rem;
-    }
-    .note{
-      background:#fffbea; padding:12px;
-      border-radius:8px; font-size:0.88rem;
-      margin-top:10px; border:1px solid #f6e29b;
-    }
-    footer{text-align:center; margin-top:30px; color:var(--muted);}
 
-    /* Accordion */
-    .acc { border-radius:8px; overflow:hidden; border:1px solid #eaeaea; margin:14px 0; }
-    .acc button{
-      width:100%; text-align:left; padding:14px;
-      background:#fafafa; border:0; font-weight:700;
-      cursor:pointer; font-size:1rem;
-    }
-    .acc .panel{
-      padding:14px; display:none; background:white;
-      color:#444; border-top:1px solid #eee;
-    }
 
-    /* small helpers */
-    ul.quick{ margin:8px 0 18px 18px;color:#333; }
-    a.link-inline{ color:#1a1a1a; text-decoration:underline; font-weight:600; }
-    @media (max-width:560px){
-      body{padding:14px}
-      .container{padding:18px}
-    }
-  </style>
 
-  <style>
-/* Black pill buttons — reuse .pill-btn on both links/buttons */
-.pill-btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  padding:12px 22px;
-  border-radius:999px;             /* pill shape */
-  background:#0b0b0b;              /* deep black */
-  color:#fff;
-  text-decoration:none;
-  font-weight:700;
-  min-width:140px;
-  box-shadow: 0 8px 20px rgba(6,7,10,0.28), inset 0 -3px 8px rgba(255,255,255,0.02);
-  border:1px solid rgba(255,255,255,0.04);
-  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
-  cursor:pointer;
-}
+<meta content="Online telemedicine consultation by Dr Mit Panchani." name="description"/>
+<link href="https://drmjp93.in/telemedicine" rel="canonical"/>
+<link href="https://drmjp93.in/telemedicine" hreflang="en" rel="alternate"/>
+<link href="https://drmjp93.in/hi/telemedicine" hreflang="hi" rel="alternate"/>
+<link href="https://drmjp93.in/gu/telemedicine" hreflang="gu" rel="alternate"/>
+<link href="https://drmjp93.in/telemedicine" hreflang="x-default" rel="alternate"/>
 
-/* secondary pill (lighter black / muted) */
-.pill-btn.secondary{
-  background:#262626;
-  box-shadow: 0 6px 16px rgba(10,10,10,0.18);
-  color:#fff;
-}
 
-/* small icon styling if you want icons inside */
-.pill-btn .icon {
-  width:20px; height:20px; display:inline-block; flex:0 0 20px;
-  border-radius:4px; background:transparent;
-}
-
-/* hover / active */
-.pill-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(6,7,10,0.32); }
-.pill-btn:active { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(6,7,10,0.22); }
-
-/* container for side-by-side layout */
-.btn-row {
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  margin:28px 0;
-  flex-wrap:wrap;
-}
-
-/* make them half-width on very small screens (narrow) */
-@media (max-width:420px){
-  .btn-row .pill-btn { min-width:unset; width:48%; padding:10px 14px; }
-}
-
-/* MOBILE FIX: ensure .pill-btn renders as rectangle on mobile
-   (full-width rectangle visual, not tall circular blob) */
-@media (max-width: 560px) {
-  .pill-btn {
-    display:block !important;
-    width:100% !important;
-    max-width:100% !important;
-    padding:10px 14px !important;
-    font-size:0.95rem !important;
-    line-height:1.2 !important;
-    white-space:normal !important;    /* allow wrapping */
-    text-align:center !important;
-    border-radius:14px !important;    /* rounded rectangle */
-  }
-  .btn-row { gap:12px; }
-  /* For very narrow screens, stack vertically with space */
-  .btn-row .pill-btn { width:100% !important; }
-}
-
-/* optional small safety fallback so other rules don't force oval */
-.pill-btn { min-width:0 !important; min-height:0 !important; }
-
-/* small accessible focus style */
-.pill-btn:focus { outline: 3px solid rgba(59,130,246,0.16); box-shadow:0 10px 30px rgba(6,7,10,0.16); }
-  </style>
+ <meta content="#0f1a2b" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="assets/theme.css" rel="stylesheet"/>
 </head>
-
-<body>
-<main class="container">
-
-  <!-- HEADER -->
-  <h1>Telemedicine Consultation</h1>
-  <div class="lead">
+<body class="sub page-tele">
+<nav aria-label="Main navigation" role="navigation">
+<a class="nav-brand" href="/">Dr. <span>Mit Panchani</span></a>
+<div aria-label="Language selector" class="lang-switch"><a aria-current="page" aria-label="English" class="lang-link active" href="/telemedicine.html">English</a><a aria-label="Hindi" class="lang-link" href="/hi/telemedicine.html">Hindi</a><a aria-label="Gujarati" class="lang-link" href="/gu/telemedicine.html">Gujarati</a></div>
+<a class="nav-back" href="/"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg><span>Home</span></a>
+</nav>
+<header class="sub-hero"><div class="section-tag">Remote Consultation</div><h1>Telemedicine Consultation</h1><div class="lead">
     Convenient medical advice over a Phone Call.
-  </div>
+  </div><ol class="steps"><li class="now">Read the rules</li><li class="">Pay via UPI</li><li class="">Submit the form</li></ol></header><main class="container">
+<!-- HEADER -->
 
-  <!-- EMERGENCY BANNER -->
-  <div style="background:#ffe9e9;color:#9b1111;padding:10px;border-radius:8px;font-weight:700;margin-bottom:16px;">
-    Emergency? Chest pain, severe breathlessness, weakness, seizures or altered sensorium → visit the nearest hospital immediately.
-  </div>
 
-  <!-- QUICK INFO WITH INLINE CLICKABLE FOLLOW-UP -->
-  <ul class="quick">
-    <li>First consultation ₹400 (≈15 minutes)</li>
-    <li>
-      <a href="#" id="openFollowUp" class="link-inline">Follow-up Policy (Tap to view)</a>
-    </li>
-    <li>Appointment only after payment</li>
-    <li>Consultation over phone (or video if needed)</li>
-  </ul>
-
-  <!-- ACCORDION: HOW IT WORKS -->
-  <div class="acc">
-    <button aria-expanded="false">How It Works?</button>
-    <div class="panel">
-      <ol>
-        <li>Click <strong>Pay Now</strong> and complete the payment.</li>
-        <li>After Payment, you need to fill the forms & Share the required details.</li>
-        <li>Then, Phone call time will be assigned; followed by consultation.</li>
-      </ol>
-    </div>
-  </div>
-
-  <!-- ACCORDION: SUITABLE FOR -->
-  <div class="acc">
-    <button aria-expanded="false">Suitable For</button>
-    <div class="panel">
-      <ul>
-        <li>Diabetes, Thyroid, BP follow-up, Cholesterol, On-going Cardiac condition, Rheumatoid Arthritis, Vertigo</li>
-        <li><strong>Pregnancy</strong> with Diabetes, Thyroid, BP (non-emergency)</li>
-        <li>Medication review</li>
-        <li>Blood report / test review</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ACCORDION: BEFORE CONSULT -->
-  <div class="acc">
-    <button aria-expanded="false">Before the Consultation</button>
-    <div class="panel">
-      <ul>
-        <li>Age, current medications, allergies</li>
-        <li>Recent lab reports / imaging</li>
-        <li>Vitals if available — BP, Temperature, SPO₂</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ACCORDION: REFUND POLICY -->
-  <div class="acc">
-    <button aria-expanded="false">Refund & Rescheduling Policy</button>
-    <div class="panel">
-      <ul>
-        <li>Full refund if requested before appointment time is assigned.</li>
-        <li>No refund for no-show after slot confirmation.</li>
-        <li>One free reschedule allowed.</li>
-        <li>If technical issue on our side — call will be rescheduled at no cost.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ACCORDION: FOLLOW-UP POLICY (FULL - exact text as earlier) -->
-  <div class="acc">
-    <button aria-expanded="false">Follow-up Policy & Messaging Guidelines</button>
-    <div class="panel">
-      <p style="font-weight:700;margin:0 0 8px 0;">Follow-up policy:</p>
-      <ul>
-        <li>Follow-up for the same problem within 72 hours → <strong>Free</strong> (on call or Message, whichever is appropriate).</li>
-        <li>After 72 hours → <strong>₹300</strong> per call.</li>
-      </ul>
-
-      <p style="font-weight:700;margin:12px 0 6px 0;">Important:</p>
-      <ul>
-        <li>If you have new symptoms or a new issue, it will be counted as a new consultation, even inside the 72-hour window.</li>
-      </ul>
-
-      <p style="font-weight:700;margin:12px 0 6px 0;">WhatsApp policy:</p>
-      <ul>
-        <li>WhatsApp is only for "small" clarifications about the same prescription and for sharing reports.</li>
-        <li>WhatsApp is not for new symptoms, dose changes, or new treatment decisions.</li>
-        <li>For any new issue, please book a paid teleconsultation.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ACCORDION: T&C -->
-  <div class="acc">
-    <button aria-expanded="false">Telemedicine Terms & Conditions</button>
-    <div class="panel">
-      <ul>
-        <li>Advice is based on information provided via Messages/Verbal Communication</li>
-        <li>Telemedicine cannot replace physical examination when needed.</li>
-        <li>All medical information remains confidential.</li>
-        <li>Patient agrees to share accurate details and follow medical advice.</li>
-        <li>Payment + Message/Call = consent to teleconsultation.</li>
-        <li>Be sure to fill the form without which we cannot contact you</li>
-      </ul>
-    </div>
-  </div>
-
+<!-- EMERGENCY BANNER -->
+<div class="emergency" role="note"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v4M12 17h.01"></path></svg><span>Emergency? Chest pain, severe breathlessness, weakness, seizures or altered sensorium → visit the nearest hospital immediately.</span></div>
+<!-- QUICK INFO WITH INLINE CLICKABLE FOLLOW-UP -->
+<ul class="quick">
+<li>First consultation ₹400 (≈15 minutes)</li>
+<li>
+<a class="link-inline" href="#" id="openFollowUp">Follow-up Policy (Tap to view)</a>
+</li>
+<li>Appointment only after payment</li>
+<li>Consultation over phone (or video if needed)</li>
+</ul>
+<!-- ACCORDION: HOW IT WORKS -->
+<div class="acc">
+<button aria-expanded="false">How It Works?</button>
+<div class="panel">
+<ol>
+<li>Click <strong>Pay Now</strong> and complete the payment.</li>
+<li>After Payment, you need to fill the forms &amp; Share the required details.</li>
+<li>Then, Phone call time will be assigned; followed by consultation.</li>
+</ol>
+</div>
+</div>
+<!-- ACCORDION: SUITABLE FOR -->
+<div class="acc">
+<button aria-expanded="false">Suitable For</button>
+<div class="panel">
+<ul>
+<li>Diabetes, Thyroid, BP follow-up, Cholesterol, On-going Cardiac condition, Rheumatoid Arthritis, Vertigo</li>
+<li><strong>Pregnancy</strong> with Diabetes, Thyroid, BP (non-emergency)</li>
+<li>Medication review</li>
+<li>Blood report / test review</li>
+</ul>
+</div>
+</div>
+<!-- ACCORDION: BEFORE CONSULT -->
+<div class="acc">
+<button aria-expanded="false">Before the Consultation</button>
+<div class="panel">
+<ul>
+<li>Age, current medications, allergies</li>
+<li>Recent lab reports / imaging</li>
+<li>Vitals if available — BP, Temperature, SPO₂</li>
+</ul>
+</div>
+</div>
+<!-- ACCORDION: REFUND POLICY -->
+<div class="acc">
+<button aria-expanded="false">Refund &amp; Rescheduling Policy</button>
+<div class="panel">
+<ul>
+<li>Full refund if requested before appointment time is assigned.</li>
+<li>No refund for no-show after slot confirmation.</li>
+<li>One free reschedule allowed.</li>
+<li>If technical issue on our side — call will be rescheduled at no cost.</li>
+</ul>
+</div>
+</div>
+<!-- ACCORDION: FOLLOW-UP POLICY (FULL - exact text as earlier) -->
+<div class="acc">
+<button aria-expanded="false">Follow-up Policy &amp; Messaging Guidelines</button>
+<div class="panel">
+<p class="ptitle">Follow-up policy:</p>
+<ul>
+<li>Follow-up for the same problem within 72 hours → <strong>Free</strong> (on call or Message, whichever is appropriate).</li>
+<li>After 72 hours → <strong>₹300</strong> per call.</li>
+</ul>
+<p class="ptitle">Important:</p>
+<ul>
+<li>If you have new symptoms or a new issue, it will be counted as a new consultation, even inside the 72-hour window.</li>
+</ul>
+<p class="ptitle">WhatsApp policy:</p>
+<ul>
+<li>WhatsApp is only for "small" clarifications about the same prescription and for sharing reports.</li>
+<li>WhatsApp is not for new symptoms, dose changes, or new treatment decisions.</li>
+<li>For any new issue, please book a paid teleconsultation.</li>
+</ul>
+</div>
+</div>
+<!-- ACCORDION: T&C -->
+<div class="acc">
+<button aria-expanded="false">Telemedicine Terms &amp; Conditions</button>
+<div class="panel">
+<ul>
+<li>Advice is based on information provided via Messages/Verbal Communication</li>
+<li>Telemedicine cannot replace physical examination when needed.</li>
+<li>All medical information remains confidential.</li>
+<li>Patient agrees to share accurate details and follow medical advice.</li>
+<li>Payment + Message/Call = consent to teleconsultation.</li>
+<li>Be sure to fill the form without which we cannot contact you</li>
+</ul>
+</div>
+</div>
 <!-- Replace existing pay/back button block with this -->
-<div class="btn-row" aria-hidden="false">
-  <a href="pay.html" class="pill-btn" id="payNowBtn" aria-label="Pay now">
-    <!-- optional icon: <span class="icon">💳</span> -->
-    I have read all above rules, Proceed to Pay Now
-  </a>
+<div aria-hidden="false" class="btn-row">
+<a aria-label="Pay now" class="pill-btn" href="pay.html" id="payNowBtn">
 
-  <a href="index.html" class="pill-btn secondary" id="backBtn" aria-label="Back to homepage">
-    <!-- optional icon: <span class="icon">←</span> -->
+    I have read all above rules, Proceed to Pay Now
+  <svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a aria-label="Back to homepage" class="pill-btn secondary" href="index.html" id="backBtn"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+
     Back
   </a>
 </div>
-
 </main>
-
-<footer>
-  © 2025 Dr. Mit Panchani. All Rights Reserved.
-</footer>
-
+<footer class="sub-foot">© 2026 Dr. Mit Panchani · All rights reserved.</footer>
 <!-- FOLLOW-UP POLICY MODAL (placed after footer) -->
-<div id="followModal"
-    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45);
-           backdrop-filter:blur(2px); align-items:center; justify-content:center; z-index:9999;">
-  <div style="background:#fff; width:92%; max-width:640px; padding:18px;
-           border-radius:12px; max-height:80vh; overflow-y:auto; position:relative;">
-    <button id="closeFollowUp"
-            style="position:absolute; top:10px; right:12px; background:none; border:0;
-                   font-size:22px; cursor:pointer;">×</button>
-
-    <h2 style="margin-top:0;">Follow-up Policy</h2>
-
-    <p style="font-weight:700;margin:0 0 8px 0;">Follow-up policy:</p>
-    <ul>
-      <li>Follow-up for the same problem within 72 hours → <strong>Free</strong> (on call or WhatsApp, whichever is appropriate).</li>
-      <li>After 72 hours → <strong>₹300</strong> per call.</li>
-    </ul>
-
-    <p style="font-weight:700;margin:12px 0 6px 0;">Important:</p>
-    <ul>
-      <li>New symptoms or a new issue = counted as a new consultation, even inside 72 hours.</li>
-    </ul>
-
-    <p style="font-weight:700;margin:12px 0 6px 0;">WhatsApp policy:</p>
-    <ul>
-      <li>WhatsApp is only for "small" clarifications about the same prescription and for sharing reports.</li>
-      <li>WhatsApp is not for new symptoms, dose changes, or new treatment decisions.</li>
-      <li>For any new issue, please book a paid teleconsultation.</li>
-    </ul>
-  </div>
+<div aria-modal="true" class="modal-overlay" id="followModal" role="dialog" style="display:none">
+<div class="modal-box">
+<button aria-label="Close" class="modal-close" id="closeFollowUp">×</button>
+<h2>Follow-up Policy</h2>
+<p class="ptitle">Follow-up policy:</p>
+<ul>
+<li>Follow-up for the same problem within 72 hours → <strong>Free</strong> (on call or WhatsApp, whichever is appropriate).</li>
+<li>After 72 hours → <strong>₹300</strong> per call.</li>
+</ul>
+<p class="ptitle">Important:</p>
+<ul>
+<li>New symptoms or a new issue = counted as a new consultation, even inside 72 hours.</li>
+</ul>
+<p class="ptitle">WhatsApp policy:</p>
+<ul>
+<li>WhatsApp is only for "small" clarifications about the same prescription and for sharing reports.</li>
+<li>WhatsApp is not for new symptoms, dose changes, or new treatment decisions.</li>
+<li>For any new issue, please book a paid teleconsultation.</li>
+</ul>
 </div>
-
+</div>
 <script>
   // accordion behaviour
   document.querySelectorAll('.acc').forEach(acc=>{
@@ -349,36 +203,7 @@
     });
   })();
 
-  // Small JS fallback: ensure pill-btn is rectangle on narrow screens (in case CSS gets overridden)
-  (function(){
-    function applyFallback(){
-      if (window.innerWidth <= 560){
-        document.querySelectorAll('.pill-btn').forEach(b=>{
-          b.style.display = 'block';
-          b.style.width = '100%';
-          b.style.maxWidth = '100%';
-          b.style.padding = '10px 14px';
-          b.style.borderRadius = '14px';
-          b.style.whiteSpace = 'normal';
-          b.style.textAlign = 'center';
-        });
-      } else {
-        // remove inline fallback when not needed
-        document.querySelectorAll('.pill-btn').forEach(b=>{
-          b.style.display = '';
-          b.style.width = '';
-          b.style.maxWidth = '';
-          b.style.padding = '';
-          b.style.borderRadius = '';
-          b.style.whiteSpace = '';
-          b.style.textAlign = '';
-        });
-      }
-    }
-    window.addEventListener('resize', applyFallback);
-    document.addEventListener('DOMContentLoaded', applyFallback);
-  })();
 </script>
-
+<script defer="" src="assets/motion.js"></script>
 </body>
 </html>
